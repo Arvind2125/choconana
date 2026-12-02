@@ -1,0 +1,98 @@
+[
+  {
+    "id": "choco-1",
+    "name": "Choco Banana Crispy Roll",
+    "category": "Crispy Roll",
+    "price": 18000,
+    "description": "Kulit lumpia renyah keemasan berisi pisang raja manis legit dengan lelehan cokelat Belgian lumer dan taburan kacang sangrai renyah.",
+    "badge": "Best Seller",
+    "image": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80",
+    "isAvailable": true,
+    "rating": 4.9,
+    "sold": 420
+  },
+  {
+    "id": "choco-2",
+    "name": "Almond Dark Choco Pop",
+    "category": "Frozen Pops",
+    "price": 15000,
+    "description": "Pisang beku segar celup cokelat hitam 70% tebal yang renyah dengan taburan potongan almond panggang gurih di setiap gigitan.",
+    "badge": "Favorit",
+    "image": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80",
+    "isAvailable": true,
+    "rating": 4.8,
+    "sold": 315
+  },
+  {
+    "id": "choco-3",
+    "name": "Choco Cheese Banana Crunch",
+    "category": "Crispy Roll",
+    "price": 20000,
+    "description": "Perpaduan lumer cokelat premium manis dan parutan keju cheddar gurih melimpah yang dibalut kulit crispy golden brown.",
+    "badge": "Rekomendasi",
+    "image": "https://images.unsplash.com/photo-1621236378699-8597faf6a173?auto=format&fit=crop&w=800&q=80",
+    "isAvailable": true,
+    "rating": 4.9,
+    "sold": 280
+  },
+  {
+    "id": "choco-4",
+    "name": "Classic Rainbow Choco Pop",
+    "category": "Frozen Pops",
+    "price": 12000,
+    "description": "Nostalgia manis pisang beku berbalut cokelat susu lembut dengan taburan meses rainbow warna-warni yang renyah dan ceria.",
+    "badge": "Kids Favorit",
+    "image": "https://images.unsplash.com/photo-1505253758473-96b7015fcd40?auto=format&fit=crop&w=800&q=80",
+    "isAvailable": true,
+    "rating": 4.7,
+    "sold": 190
+  },
+  {
+    "id": "choco-5",
+    "name": "Matcha Choco Banana Roll",
+    "category": "Crispy Roll",
+    "price": 22000,
+    "description": "Sentuhan autentik Uji Matcha Jepang berpadu dengan manisnya pisang raja karamel dan cokelat putih lumer yang istimewa.",
+    "badge": "Menu Baru",
+    "image": "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=800&q=80",
+    "isAvailable": true,
+    "rating": 4.8,
+    "sold": 145
+  },
+  {
+    "id": "choco-6",
+    "name": "Banana Split Double Choco Fudge",
+    "category": "Dessert & Pancake",
+    "price": 28000,
+    "description": "Pisang cavendish segar disajikan dengan lelehan fudge cokelat hangat ganda, es krim vanilla lembut, cherry, dan whipped cream.",
+    "badge": "Signature",
+    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80",
+    "isAvailable": true,
+    "rating": 5,
+    "sold": 210
+  },
+  {
+    "id": "choco-7",
+    "name": "Choconana Milkshake Signature",
+    "category": "Beverages",
+    "price": 22000,
+    "description": "Minuman blender segar pisang matang, fresh milk, cokelat ganache pekat, dengan topping choco chips dan whipped cream lembut.",
+    "badge": "Best Seller",
+    "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80",
+    "isAvailable": true,
+    "rating": 4.9,
+    "sold": 350
+  },
+  {
+    "id": "choco-8",
+    "name": "Iced Choco Banana Velvet Latte",
+    "category": "Beverages",
+    "price": 24000,
+    "description": "Kombinasi sempurna sirup pisang artisan, espresso harum arabika, cokelat pekat, dan susu oat creamy yang menyegarkan dahaga.",
+    "badge": "Populer",
+    "image": "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80",
+    "isAvailable": true,
+    "rating": 4.8,
+    "sold": 160
+  }
+]

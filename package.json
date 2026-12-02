@@ -1,0 +1,23 @@
+{
+  "name": "choconana",
+  "version": "1.0.0",
+  "description": "Choconana - Dual Portal Chocolate Banana Ordering & Admin Management Platform",
+  "main": "server/index.js",
+  "scripts": {
+    "start:server": "node server/index.js",
+    "db:migrate": "node server/db/migrate.js",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"bgBlue.bold,bgYellow.bold\" \"npm run start:server\" \"npm run dev:client\"",
+    "build": "npm --prefix client run build"
+  },
+  "keywords": ["choconana", "banana", "chocolate", "react", "tailwind", "express"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^9.1.2",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "dotenv": "^16.4.7",
+    "pg": "^8.13.1"
+  }
+}

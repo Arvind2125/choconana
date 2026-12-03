@@ -12,7 +12,7 @@ const scrypt = promisify(crypto.scrypt);
 const SESSION_COOKIE = 'choco_admin_session';
 const secureCookies = process.env.NODE_ENV === 'production';
 if (!process.env.DATABASE_URL) console.warn('DATABASE_URL belum diatur; server tidak dapat melayani API. Buat server/.env dari server/.env.example.');
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.DB_SSL === 'false' ? false : { rejectUnauthorized: false } });
+const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.DB_SSL === 'false' ? false : { rejectUnauthorized: false }, max: process.env.VERCEL ? 5 : 10 });
 app.disable('x-powered-by');
 app.use(express.json({ limit: '2mb' }));
 
@@ -40,6 +40,10 @@ function parseCookies(header = '') {
 app.get('/api/events', async (req, res) => {
   res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
   res.flushHeaders();
+  if (process.env.VERCEL) {
+    res.write('retry: 15000\ndata: {"type":"POLL"}\n\n');
+    return res.end();
+  }
   res.write('data: {"type":"CONNECTED"}\n\n');
   let listener;
   try {
@@ -164,7 +168,13 @@ app.patch('/api/orders/:id', requireAdmin, async (req, res, next) => {
   } catch (error) { await client.query('ROLLBACK'); if (error.status) return fail(res,error.status,error.message); next(error); } finally { client.release(); }
 });
 
-const clientDist = path.join(__dirname, '..', 'client', 'dist');
-if (fs.existsSync(clientDist)) { app.use(express.static(clientDist)); app.get('*', (req,res) => req.path.startsWith('/api') ? fail(res,404,'Endpoint tidak ditemukan') : res.sendFile(path.join(clientDist,'index.html'))); }
+if (!process.env.VERCEL) {
+  const clientDist = path.join(__dirname, '..', 'client', 'dist');
+  if (fs.existsSync(clientDist)) { app.use(express.static(clientDist)); app.get('*', (req,res) => req.path.startsWith('/api') ? fail(res,404,'Endpoint tidak ditemukan') : res.sendFile(path.join(clientDist,'index.html'))); }
+}
 app.use((error, req, res, next) => { console.error('API error:', error.message); if (res.headersSent) return next(error); res.status(500).json({ success:false,message:'Terjadi kesalahan pada server' }); });
-app.listen(PORT, '0.0.0.0', () => console.log(`Choconana server aktif di port ${PORT}`));
+
+if (require.main === module) {
+  app.listen(PORT, '0.0.0.0', () => console.log(`Choconana server aktif di port ${PORT}`));
+}
+module.exports = app;
